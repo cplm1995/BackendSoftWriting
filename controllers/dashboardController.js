@@ -1,18 +1,13 @@
-const Prestamo = require('../models/Prestamo');
-const Articulo = require('../models/Articulo');
-const Solicitud = require('../models/Solicitud');
+const Escritura = require('../models/Escritura');
+const Contrato = require('../models/Contrato');
 
 exports.getResumen = async (req, res) => {
     try {
-        const totalArticulos = await Articulo.countDocuments();
-        const totalSolicitudes = await Solicitud.countDocuments();
-        const prestamosPendientes = await Prestamo.countDocuments({ entregado: "No" });
-        const entregados = await Prestamo.countDocuments({ entregado: "Si" });
+        const totalEscrituras = await Escritura.countDocuments();
+        const totalContratos = await Contrato.countDocuments();
         res.json({
-            totalArticulos,
-            totalSolicitudes,
-            prestamosPendientes,
-            entregados,
+            totalEscrituras,
+            totalContratos
         });
     } catch (error) {
         console.error(error);
