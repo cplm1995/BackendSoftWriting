@@ -15,6 +15,7 @@ conectarDB();
 //Rutas para cargar
 app.use('/uploads', express.static('uploads')); //Servimos los pdf de forma publica
 app.use('/api/escrituras', require('./routes/escritura'));
+app.use('/api/dashboard', require('./routes/dashboard'));
 
 app.get("/download/:file", (req, res) => {
   const file = req.params.file;

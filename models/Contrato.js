@@ -41,7 +41,6 @@ const ContratoSchema = new mongoose.Schema({
   },
   prorroga: {
     type: String,
-    required: true,
   },
   fecha: {
     type: Date,
@@ -61,4 +60,4 @@ const ContratoSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model("Contrato", ContratoSchema);
+module.exports = mongoose.models.Contrato || mongoose.model("Contrato", ContratoSchema);
