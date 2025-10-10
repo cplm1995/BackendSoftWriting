@@ -1,1 +1,0 @@
-DB_MONGO=mongodb+srv://Sena:Admin123@sena.1soeerj.mongodb.net/appEscrituras

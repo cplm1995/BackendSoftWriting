@@ -6,7 +6,7 @@ const conectarDB = async () =>{
         await mongoose.connect(process.env.DB_MONGO, {
             
         })
-        console.log('BD conectada')
+        console.log('BD conectada a mongoDB Atlas', process.env.DB_MONGO)
     } catch (error) {
         console.log(error);
         process.exit(1); // Detenemos la app

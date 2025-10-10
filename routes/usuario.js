@@ -1,13 +1,19 @@
-//Rutas para producto
+// rutas de usuarios
 const express = require('express');
 const router = express.Router();
 const usuarioController = require('../controllers/usuarioController');
 
-// api/empleados
+// ========================
+// Endpoints
+// ========================
+
+// Crear escritura con carga de PDFs
 router.post('/', usuarioController.crearUsuario);
+
+// Listar escrituras
 router.get('/', usuarioController.obtenerUsuarios);
-//router.put('/:id', empleadoController.actualizarEmpleado);
-//router.get('/:id', empleadoController.obtenerEmpleados);
-//router.delete('/:id', empleadoController.eliminarEmpleado); //
+
+// Eliminar escritura por ID
+router.delete('/:id', usuarioController.eliminarUsers);
 
 module.exports = router;

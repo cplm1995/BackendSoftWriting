@@ -15,17 +15,20 @@ conectarDB();
 //Rutas para cargar
 app.use('/uploads', express.static('uploads')); //Servimos los pdf de forma publica
 app.use('/api/escrituras', require('./routes/escritura'));
+app.use('/api/contratos', require('./routes/contrato'));
+app.use('/api/usuarios', require('./routes/usuario'));
 app.use('/api/dashboard', require('./routes/dashboard'));
+app.use('/api/auth', require('./routes/auth'));
+
 
 app.get("/download/:file", (req, res) => {
   const file = req.params.file;
   const filePath = path.join(__dirname, "uploads", file);
   res.download(filePath); // Fuerza la descarga
 });
-app.use('/api/contratos', require('./routes/contrato'));
 
 
 
-app.listen(3000, () => {
-  console.log('🚀 El servidor está corriendo en el puerto 3000');
+app.listen(4000, () => {
+  console.log('🚀 El servidor está corriendo en el puerto 4000');
 });

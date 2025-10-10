@@ -33,50 +33,7 @@ exports.obtenerUsuarios = async (req, res) => {
     }
 }
 
-/*exports.actualizarEmpleado = async (req, res) => {
-
-    try {
-        const { fullName, userName, address, telephone, email, password, rol } = req.body;
-        let empleado = await Empleado.findById(req.params.id);
-
-        if(!empleado){
-            res.status(404).json({msg: 'No existe producto'})
-        }
-
-        empleado.fullName = fullName;
-        empleado.userName = userName;
-        empleado.address = address;
-        empleado.telephone = telephone;
-        empleado.email = email;
-        empleado.password = password;
-        empleado.rol = rol;
-
-        empleado = await Empleado.findOneAndUpdate({_id:req.params.id},empleado,{new: true})
-        res.json(empleado);
-
-    } catch (error) {
-        console.log(error);
-        res.status(500).send('Hubo un error');
-    }
-}*/
-
-/*exports.obtenerEmpleados = async (req, res) => {
-
-    try {
-        let empleado = await Empleado.findById(req.params.id);
-
-        if(!empleado){
-            res.status(404).json({msg: 'No existe empleado'})
-        }
-        res.json(empleado);
-
-    } catch (error) {
-        console.log(error);
-        res.status(500).send('Hubo un error');
-    }
-}*/
-
-/*exports.eliminarUsers= async (req, res) => {
+exports.eliminarUsers= async (req, res) => {
 
     try {
         let empleado = await Empleado.findById(req.params.id);
@@ -92,4 +49,4 @@ exports.obtenerUsuarios = async (req, res) => {
         console.log(error);
         res.status(500).send('Hubo un error');
     }
-}*/
+}
