@@ -15,14 +15,14 @@ const UsuariosSchema = mongoose.Schema({
     },
     rol: {
         type: String,
-        required: true,
-        enum: ['administrador', 'auxiliar', 'invitado'],
-        default: 'invitado'
+        enum: ["Administrador", "auxiliar", "invitado"],// se puede agregar más
+        default: "usuario",
     },
     fechaCreacion: {
         type: Date,
         default: Date.now()
     }
+
 });
 
 module.exports = mongoose.model('Usuarios', UsuariosSchema);

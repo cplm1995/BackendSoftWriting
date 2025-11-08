@@ -1,4 +1,4 @@
-const Contrato = require("../models/contrato");
+const Contrato = require("../models/Contrato");
 const path = require("path");
 const fs = require("fs");
 

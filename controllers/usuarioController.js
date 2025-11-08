@@ -36,14 +36,14 @@ exports.obtenerUsuarios = async (req, res) => {
 exports.eliminarUsers= async (req, res) => {
 
     try {
-        let empleado = await Empleado.findById(req.params.id);
+        let usuario = await Usuario.findById(req.params.id);
 
-        if(!empleado){
+        if(!usuario){
             res.status(404).json({msg: 'No existe Usuario'})
         }
 
-        await Empleado.findByIdAndDelete(req.params.id);
-        res.json({msg: 'Empleado eliminado con éxito'});
+        await Usuario.findByIdAndDelete(req.params.id);
+        res.json({msg: 'Usuario eliminado con éxito'});
 
     } catch (error) {
         console.log(error);

@@ -3,6 +3,8 @@ const router = express.Router();
 const multer = require("multer");
 const path = require("path");
 const contratoController = require("../controllers/contratoController");
+const verificarRol = require("../middlewares/authMiddleware"); //
+const authMiddleware = require('../middlewares/authMiddleware');
 
 // Configuración de almacenamiento con multer
 const storage = multer.diskStorage({
@@ -28,13 +30,22 @@ const upload = multer({
 // Endpoints
 // ========================
 
-// Crear escritura con carga de PDFs
-router.post("/", upload.array("archivos"), contratoController.crearContrato);
-
-// Listar escrituras
+// Listar contratos (TODOS los roles pueden)
 router.get("/", contratoController.obtenerContratos);
 
-// Eliminar escritura por ID
-router.delete("/:id", contratoController.eliminarContrato);
+//Solo admin o usuario pueden crear
+router.post(
+  "/",
+  verificarRol(["Administrador", "auxiliar"]),
+  upload.array("archivos"),
+  contratoController.crearContrato
+);
+
+//Solo admin puede eliminar
+router.delete(
+  "/:id",
+  verificarRol(["Administrador"]),
+  contratoController.eliminarContrato
+);
 
 module.exports = router;
